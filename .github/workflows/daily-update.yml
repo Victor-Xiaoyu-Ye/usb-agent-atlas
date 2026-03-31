@@ -1,0 +1,71 @@
+name: Daily Intelligence Update
+
+on:
+  schedule:
+    # 每天 UTC 00:00 运行（北京时间 08:00）
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+    # 支持手动触发
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Get current date
+        id: date
+        run: echo "date=$(date +'%Y-%m-%d')" >> $GITHUB_OUTPUT
+      
+      - name: Create update placeholder
+        run: |
+          # 这是一个占位脚本
+          # 实际更新需要接入 AI API 或外部服务
+          echo "Daily update check for ${{ steps.date.outputs.date }}"
+          
+          # 更新 last-updated.txt 作为心跳
+          echo "${{ steps.date.outputs.date }}" > .last-updated
+      
+      - name: Check for changes
+        id: changes
+        run: |
+          if git diff --quiet; then
+            echo "has_changes=false" >> $GITHUB_OUTPUT
+          else
+            echo "has_changes=true" >> $GITHUB_OUTPUT
+          fi
+      
+      - name: Commit changes
+        if: steps.changes.outputs.has_changes == 'true'
+        run: |
+          git config user.name "USB Agent Bot"
+          git config user.email "bot@usb-agent-atlas.dev"
+          git add -A
+          git commit -m "chore: daily update check - ${{ steps.date.outputs.date }}"
+          git push
+
+  # 可选：发送通知
+  notify:
+    needs: update
+    runs-on: ubuntu-latest
+    if: always()
+    steps:
+      - name: Update status
+        run: |
+          echo "✅ Daily update check completed"
+          echo "Repository: https://github.com/Victor-Xiaoyu-Ye/usb-agent-atlas"
