@@ -1,0 +1,271 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-white text-ink-900 dark:bg-ink-950 dark:text-ink-100;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  ::selection {
+    @apply bg-signal-500/20 text-ink-900 dark:text-ink-100;
+  }
+
+  /* Typography scale */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-semibold tracking-tight;
+  }
+
+  h1 {
+    @apply text-display-lg;
+  }
+
+  h2 {
+    @apply text-display-md;
+  }
+
+  h3 {
+    @apply text-display-sm;
+  }
+
+  h4 {
+    @apply text-xl font-semibold;
+  }
+
+  p {
+    @apply leading-relaxed;
+  }
+
+  code {
+    @apply font-mono text-sm bg-ink-100 dark:bg-ink-900 px-1.5 py-0.5 rounded;
+  }
+
+  pre {
+    @apply font-mono text-sm bg-ink-900 dark:bg-ink-950 text-ink-100 p-4 rounded-lg overflow-x-auto;
+  }
+
+  pre code {
+    @apply bg-transparent p-0;
+  }
+
+  a {
+    @apply text-signal-600 dark:text-signal-400 hover:text-signal-700 dark:hover:text-signal-300 transition-colors;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink-300 dark:bg-ink-700 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-400 dark:bg-ink-600;
+  }
+}
+
+@layer components {
+  /* Card system */
+  .card {
+    @apply bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-xl p-6;
+    @apply shadow-card hover:shadow-card-hover transition-shadow duration-200;
+  }
+
+  .card-compact {
+    @apply bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-lg p-4;
+  }
+
+  .card-archival {
+    @apply bg-ink-50 dark:bg-ink-900/50 border border-ink-200 dark:border-ink-800 rounded-lg p-5;
+  }
+
+  /* Status badges */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+
+  .badge-active {
+    @apply bg-success/10 text-success border border-success/20;
+  }
+
+  .badge-research {
+    @apply bg-signal-500/10 text-signal-600 dark:text-signal-400 border border-signal-500/20;
+  }
+
+  .badge-blocked {
+    @apply bg-warning/10 text-warning border border-warning/20;
+  }
+
+  .badge-archived {
+    @apply bg-ink-200 dark:bg-ink-700 text-ink-600 dark:text-ink-400;
+  }
+
+  /* Navigation */
+  .nav-link {
+    @apply text-ink-600 dark:text-ink-400 hover:text-ink-900 dark:hover:text-ink-100 transition-colors;
+    @apply text-sm font-medium px-3 py-2 rounded-lg hover:bg-ink-100 dark:hover:bg-ink-800;
+  }
+
+  .nav-link-active {
+    @apply text-ink-900 dark:text-ink-100 bg-ink-100 dark:bg-ink-800;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-ink-900 dark:bg-ink-100 text-white dark:text-ink-900;
+    @apply hover:bg-ink-800 dark:hover:bg-ink-200;
+  }
+
+  .btn-secondary {
+    @apply bg-ink-100 dark:bg-ink-800 text-ink-900 dark:text-ink-100;
+    @apply hover:bg-ink-200 dark:hover:bg-ink-700;
+  }
+
+  .btn-outline {
+    @apply border border-ink-300 dark:border-ink-700 text-ink-700 dark:text-ink-300;
+    @apply hover:bg-ink-50 dark:hover:bg-ink-800;
+  }
+
+  /* Section containers */
+  .section {
+    @apply py-16 md:py-24;
+  }
+
+  .container-prose {
+    @apply max-w-4xl mx-auto px-6;
+  }
+
+  .container-wide {
+    @apply max-w-7xl mx-auto px-6;
+  }
+
+  /* Prose styling */
+  .prose-content {
+    @apply max-w-none;
+  }
+
+  .prose-content h1, .prose-content h2, .prose-content h3, .prose-content h4 {
+    @apply font-semibold tracking-tight text-ink-100;
+  }
+
+  .prose-content a {
+    @apply text-signal-600 dark:text-signal-400 no-underline hover:underline;
+  }
+
+  .prose-content code {
+    @apply text-ink-800 dark:text-ink-200 bg-ink-100 dark:bg-ink-800 px-1 py-0.5 rounded;
+  }
+
+  .prose-content ul, .prose-content ol {
+    @apply pl-6;
+  }
+
+  .prose-content li {
+    @apply text-ink-300;
+  }
+
+  .prose-content li::marker {
+    @apply text-ink-400;
+  }
+
+  /* Technical diagram styling */
+  .diagram-box {
+    @apply border-2 border-ink-300 dark:border-ink-700 rounded-lg p-4 bg-ink-50 dark:bg-ink-900/50;
+    @apply font-mono text-sm;
+  }
+
+  .diagram-arrow {
+    @apply text-signal-500;
+  }
+
+  /* Timeline */
+  .timeline-item {
+    @apply relative pl-8 pb-8 border-l-2 border-ink-200 dark:border-ink-800;
+  }
+
+  .timeline-item:last-child {
+    @apply pb-0;
+  }
+
+  .timeline-dot {
+    @apply absolute left-0 top-0 w-4 h-4 -translate-x-[9px] rounded-full;
+    @apply bg-signal-500 ring-4 ring-white dark:ring-ink-950;
+  }
+
+  /* Grid layouts */
+  .grid-atlas {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+  }
+
+  .grid-research {
+    @apply grid grid-cols-1 lg:grid-cols-2 gap-8;
+  }
+
+  /* Update feed styling */
+  .update-item {
+    @apply border-l-2 border-signal-500 pl-4 py-2;
+  }
+
+  .update-date {
+    @apply text-xs font-mono text-ink-500;
+  }
+
+  /* Confidence meter */
+  .confidence-bar {
+    @apply h-1.5 bg-ink-200 dark:bg-ink-700 rounded-full overflow-hidden;
+  }
+
+  .confidence-fill {
+    @apply h-full bg-signal-500 rounded-full transition-all duration-500;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-ink-900 via-signal-600 to-ink-900 bg-clip-text text-transparent;
+  }
+
+  /* Focus states */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-signal-500/50 focus:ring-offset-2;
+  }
+
+  /* Hide scrollbar */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
